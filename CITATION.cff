@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this paper, formalization, or verification scripts, please cite it as below."
+title: "Multi-Block Permanental Inequalities for Unit Interval Orders via Row-Factor Dominance and a Sharp Bruhat Obstruction at Order Eight"
+type: software
+authors:
+  - family-names: "Gowda"
+    given-names: "Nathan Orlando"
+    affiliation: "Universitas Padjadjaran"
+    orcid: "https://orcid.org/0009-0008-6953-8905"
+    email: "nathan25002@mail.unpad.ac.id"
+version: "1.0"
+date-released: "2026-12-14"
+license: "MIT"
+repository-code: "https://github.com/nathanorlandogowda/unit-interval-permanents"
+keywords:
+  - "permanents"
+  - "unit interval orders"
+  - "totally nonnegative matrices"
+  - "Bruhat order"
+  - "algebraic combinatorics"
+  - "Lean 4"

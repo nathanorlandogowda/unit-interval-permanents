@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\per}{per}
+
+\title{\textbf{Multi-Block Permanental Inequalities for Unit Interval Orders via Row-Factor Dominance and a Sharp Bruhat Obstruction at Order Eight}}
+
+\author{Nathan Orlando Gowda\thanks{Digital Business Study Program, Faculty of Economics and Business, Universitas Padjadjaran, Indonesia. Email: \texttt{nathan25002@mail.unpad.ac.id}. ORCID: \texttt{0009-0008-6953-8905}.}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pan, Skandera, and Wang (\texttt{arXiv:2610.04809}) recently proved that every $n \times n$ totally nonnegative matrix $A$ satisfies
+$\per(A_{[1,h],[1,h]})\per(A_{[h+1,n],[h+1,n]}) \ge \per(A_{[1,n]\cap 2\mathbb{Z},[1,n]\cap 2\mathbb{Z}})\per(A_{[1,n]\setminus 2\mathbb{Z},[1,n]\setminus 2\mathbb{Z}})$
+for all $h \in [n-1]$, and posed two natural higher-order extensions:
+\emph{Conjecture~10.1}, asserting the three-block permanental inequality on antiadjacency matrices of unit interval orders against residue classes modulo~$3$, and \emph{Problem~10.3}, asking whether their modulo-$s$ to modulo-$(s+1)$ inequality for unit interval orders extends to all totally nonnegative matrices.
+
+We settle Conjecture~10.1 completely---and generalize it to arbitrary moduli $s \ge 1$---by a short, direct method that bypasses descending star networks, star-merging maps, and Karamata's inequality altogether.
+For any $n$-element unit interval order antiadjacency matrix $A \in \mathcal{A}_n$ with row right-endpoints $d_1 \le \dots \le d_n$, every principal submatrix permanent factors explicitly as $\per(A_{S,S}) = \prod_{i \in S} \lvert\{j \in S : i \le j \le d_i\}\rvert$.
+Using this row-factor formula, we prove that for every $s \ge 1$ and every partition of $[n]$ into $s$ contiguous intervals $L_1, \dots, L_s$, the sorted multiset of row-factors of $\prod_{q=1}^s \per(A_{L_q,L_q})$ \emph{componentwise dominates} the sorted multiset of row-factors of $\prod_{r=0}^{s-1} \per(A_{[1,n]^s_r,[1,n]^s_r})$, yielding $\prod_{q=1}^s \per(A_{L_q,L_q}) \ge \prod_{r=0}^{s-1} \per(A_{[1,n]^s_r,[1,n]^s_r})$ in full generality (including both the disjoint and overlapping forms of Conjecture~10.1 at $s = 3$).
+The same dominance framework establishes an arbitrary-$s$ generalization of Pan--Skandera--Wang's singleton-removal theorem for any deleted set $E \subset [n]$ of size $\lvert E \rvert \le s - 1$, and reduces their modulo-$s$ monotonicity theorem to a one-line pointwise inequality.
+Finally, for Problem~10.3 ($s = 2$ versus $s = 3$ on general totally nonnegative matrices), we identify a sharp phase transition in the Bruhat-injection paradigm at $n = 8$: an explicit Bruhat-decreasing injection $\mathfrak{B}_n^{(3)} \hookrightarrow \mathfrak{B}_n^{(2)}$ exists for every $n \le 7$ (establishing Problem~10.3 for all totally nonnegative matrices of order at most $7$), whereas for every $n \ge 8$ no such injection exists, certified by an explicit $16$-element Hall obstruction in $\mathfrak{B}_8^{(3)}$ whose Bruhat lower shadow in $\mathfrak{B}_8^{(2)}$ has cardinality exactly~$15$.
+\end{abstract}
+
+\section{Introduction}
+
+An $n \times n$ real matrix $A$ is \emph{totally nonnegative} (TNN) if every minor of $A$ is nonnegative.
+Understanding which classical determinantal inequalities for TNN matrices reverse direction when determinants are replaced by permanents is a central theme in algebraic combinatorics and matrix analysis~\cite{Mar63,Lie66,Ste91,Ska21}.
+A particularly rich testbed is the Catalan family $\mathcal{A}_n$ of $n \times n$ $0$--$1$ matrices whose entries are weakly decreasing along rows, weakly increasing along columns, and equal to $1$ on and below the main diagonal.
+Every $A \in \mathcal{A}_n$ is totally nonnegative and corresponds bijectively to an $n$-element \emph{unit interval order} (a $(3+1)$- and $(2+2)$-free poset) under canonical labeling, with $A$ as its antiadjacency matrix~\cite{PSW26}.
+
+Writing $[a,b] := \{a, a+1, \dots, b\}$, $[n] := [1,n]$, and $[a,b]^s_r := \{x \in [a,b] : x \equiv r \pmod s\}$, Pan, Skandera, and Wang~\cite{PSW26} recently proved that every $n \times n$ TNN matrix $A$ and every $h \in [n-1]$ satisfy
+\begin{equation}\label{eq:psw_main}
+\per(A_{[1,h],[1,h]})\per(A_{[h+1,n],[h+1,n]}) \;\ge\; \per(A_{[1,n]^2_0,[1,n]^2_0})\per(A_{[1,n]^2_1,[1,n]^2_1}).
+\end{equation}
+For $A \in \mathcal{A}_n$, they first proved~\eqref{eq:psw_main} (Theorem~5.1 of~\cite{PSW26}), the singleton-removal inequality $\per(A_{[n]\setminus\{i\},[n]\setminus\{i\}})\per(A_{\{i\},\{i\}}) \ge \per(A_{[1,n]^2_0,[1,n]^2_0})\per(A_{[1,n]^2_1,[1,n]^2_1})$ (Theorem~5.2), and the residue-modulus monotonicity
+\begin{equation}\label{eq:psw_mod}
+\prod_{r=0}^{s-1} \per\bigl(A_{[1,n]^s_r,[1,n]^s_r}\bigr) \;\ge\; \prod_{r=0}^{s} \per\bigl(A_{[1,n]^{s+1}_r,[1,n]^{s+1}_r}\bigr)
+\end{equation}
+(Theorem~6.4), using descending star networks, a star-merging operation $\phi_h$, and factorial inequalities derived from Karamata's inequality.
+They then lifted~\eqref{eq:psw_main} to all TNN matrices by constructing explicit Bruhat-decreasing injections from the parity-alternating permutations $\mathfrak{B}_n^{(2)}$ into the Young subgroups $\mathfrak{A}_{n,h} = \mathfrak{S}_{[1,h]} \times \mathfrak{S}_{[h+1,n]}$ (Theorems~8.17 and~9.11 of~\cite{PSW26}).
+
+In Section~10 of~\cite{PSW26}, Pan, Skandera, and Wang posed several open problems, two of which motivate the present paper:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Conjecture~10.1~\cite[p.~62]{PSW26}:} For the antiadjacency matrix $A \in \mathcal{A}_n$ of any $n$-element unit interval order, $I = [1,n]^3_0$, $J = [1,n]^3_1$, $K = [1,n]^3_2$, and all $1 \le h_1 < h_2 \le n$,
+\begin{equation}\label{eq:conj10_1}
+\per(A_{[1,h_1],[1,h_1]})\per(A_{[h_1,h_2],[h_1,h_2]})\per(A_{[h_2,n],[h_2,n]}) \;\ge\; \per(A_{I,I})\per(A_{J,J})\per(A_{K,K}).
+\end{equation}
+\item \textbf{Problem~10.3~\cite[p.~62]{PSW26}:} Determine whether the residue-class inequalities~\eqref{eq:psw_mod} of Section~6 admit analogues for arbitrary totally nonnegative matrices.
+\end{itemize}
+
+\subsection{Summary of Results}
+
+We resolve Conjecture~10.1 completely in a stronger, arbitrary-$s$ form, extend Pan--Skandera--Wang's singleton-removal theorem to arbitrary moduli, and locate an exact order-$8$ barrier for Bruhat-injection proofs of Problem~10.3.
+
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{Row-factor formula and universal multi-block dominance (Theorem~\ref{thm:multiblock}).}
+Every principal submatrix permanent of $A \in \mathcal{A}_n$ has the elementary product evaluation $\per(A_{S,S}) = \prod_{i \in S} \lvert\{j \in S : i \le j \le d_i\}\rvert$ (Lemma~\ref{lem:row_factor}).
+From this alone, a ten-line counting argument proves that for \emph{every} $s \ge 1$ and \emph{every} partition of $[n]$ into $s$ contiguous intervals $L_1, \dots, L_s$, the multiset of row-factors of $\prod_{q=1}^s \per(A_{L_q,L_q})$ componentwise dominates that of $\prod_{r=0}^{s-1} \per(A_{[1,n]^s_r,[1,n]^s_r})$, hence
+\[
+\prod_{q=1}^{s} \per(A_{L_q,L_q}) \;\ge\; \prod_{r=0}^{s-1} \per\bigl(A_{[1,n]^s_r,[1,n]^s_r}\bigr).
+\]
+At $s = 3$, this proves both the disjoint version $\per(A_{[1,h_1],[1,h_1]})\per(A_{[h_1+1,h_2],[h_1+1,h_2]})\per(A_{[h_2+1,n],[h_2+1,n]})$ and, a fortiori, the literal overlapping inequality~\eqref{eq:conj10_1} of Conjecture~10.1.
+Moreover, the same formula reduces~\eqref{eq:psw_mod} (Theorem~6.4 of~\cite{PSW26}) to the pointwise inequality $\lfloor(d_i - i)/s\rfloor + 1 \ge \lfloor(d_i - i)/t\rfloor + 1$ for all $1 \le s \le t$ (Corollary~\ref{cor:mod_mono}).
+
+\item \textbf{Generalized singleton removal (Theorem~\ref{thm:singleton}).}
+For every $s \ge 1$, every $A \in \mathcal{A}_n$, and every subset $E \subseteq [n]$ of cardinality $\lvert E \rvert \le s - 1$, the row-factor multiset of $\per(A_{[n]\setminus E,[n]\setminus E})\prod_{e\in E}\per(A_{\{e\},\{e\}})$ componentwise dominates that of $\prod_{r=0}^{s-1} \per(A_{[1,n]^s_r,[1,n]^s_r})$, generalizing Theorem~5.2 of~\cite{PSW26} from $s = 2$ to all $s \ge 1$.
+
+\item \textbf{Sharp Bruhat-injection threshold at $n = 8$ for Problem~10.3 (Theorem~\ref{thm:bruhat}).}
+Writing $\mathfrak{B}_n^{(s)} := \{w \in \mathfrak{S}_n : w(i) \equiv i \pmod s\ \forall i\}$, we prove that a Bruhat-decreasing injection $g : \mathfrak{B}_n^{(3)} \hookrightarrow \mathfrak{B}_n^{(2)}$ ($g(u) \le u$ in strong Bruhat order) exists if and only if $n \le 7$.
+For $n \le 7$, a single explicit $24$-pair injection at $n = 7$ restricts by prefix fixation to every $n \le 7$, establishing~\eqref{eq:psw_mod} at $s = 2$ for \emph{all} totally nonnegative matrices of order $n \le 7$.
+For every $n \ge 8$, no Bruhat-decreasing injection $\mathfrak{B}_n^{(3)} \hookrightarrow \mathfrak{B}_n^{(2)}$ exists, witnessed by an explicit $16$-element order ideal $S_8 \subset \mathfrak{B}_8^{(3)}$ whose entire Bruhat lower shadow in $\mathfrak{B}_8^{(2)}$ has cardinality exactly~$15$.
+Thus any proof of Problem~10.3 for general TNN matrices of order $n \ge 8$ must go strictly beyond pairwise Bruhat-order monomial comparisons.
+\end{enumerate}
+
+\section{Row-Factor Evaluation for Unit Interval Orders}
+
+Let $A = (a_{ij}) \in \mathcal{A}_n$ be the antiadjacency matrix of an $n$-element unit interval order: $a_{ij} \in \{0,1\}$, $a_{ij} = 1$ for all $i \ge j$, rows are weakly decreasing ($a_{i,j} \ge a_{i,j+1}$), and columns are weakly increasing ($a_{i,j} \le a_{i+1,j}$).
+Equivalently, defining the \emph{row right-endpoint}
+\[
+d_i := \max\{j \in [n] : a_{ij} = 1\} \qquad (i \in [n]),
+\]
+the matrices $A \in \mathcal{A}_n$ are in bijection with integer sequences $(d_1,\dots,d_n)$ satisfying
+\begin{equation}\label{eq:d_props}
+i \le d_i \le n \quad (i \in [n]), \qquad d_1 \le d_2 \le \dots \le d_n,
+\end{equation}
+via $a_{ij} = 1 \iff j \le d_i$.
+
+\begin{lemma}[Row-factor formula]\label{lem:row_factor}
+Let $A \in \mathcal{A}_n$ have row right-endpoints $(d_1,\dots,d_n)$. For every nonempty subset $S \subseteq [n]$,
+\begin{equation}\label{eq:row_factor}
+\per(A_{S,S}) \;=\; \prod_{i \in S} \bigl\lvert \{j \in S : i \le j \le d_i\} \bigr\rvert.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $S = \{s_1 < s_2 < \dots < s_m\}$. For each $p \in [m]$, define $c_p := \lvert\{q \in [m] : s_q \le d_{s_p}\}\rvert$.
+By~\eqref{eq:d_props}, $s_p \le d_{s_p}$ implies $p \le c_p$, and $d_{s_1} \le \dots \le d_{s_m}$ implies $c_1 \le c_2 \le \dots \le c_m \le m$.
+Since $(A_{S,S})_{p,q} = 1$ if and only if $q \le c_p$, the permanent $\per(A_{S,S})$ counts permutations $\sigma \in \mathfrak{S}_m$ satisfying $\sigma(p) \le c_p$ for all $p \in [m]$.
+Selecting $\sigma(1), \sigma(2), \dots, \sigma(m)$ sequentially, after choosing $\sigma(1), \dots, \sigma(p-1)$ we have $\{\sigma(1),\dots,\sigma(p-1)\} \subseteq [c_{p-1}] \subseteq [c_p]$, so all $p - 1$ previously used values lie inside $[c_p]$.
+Hence there are exactly $c_p - (p - 1)$ valid choices for $\sigma(p)$, independently of the earlier choices.
+Because $c_p - (p - 1) = \lvert\{q \in [m] : p \le q \le c_p\}\rvert = \lvert\{j \in S : s_p \le j \le d_{s_p}\}\rvert$, multiplying over $p = 1,\dots,m$ yields~\eqref{eq:row_factor}.
+\end{proof}
+
+\begin{lemma}[Tail-count dominance implies product inequality]\label{lem:tail_prod}
+Let $(a_1,\dots,a_n)$ and $(b_1,\dots,b_n)$ be sequences of positive integers such that for every integer $k \ge 1$,
+\[
+\lvert\{i \in [n] : a_i \ge k\}\rvert \;\ge\; \lvert\{i \in [n] : b_i \ge k\}\rvert.
+\]
+Then the nondecreasing rearrangements $a_{(1)} \le \dots \le a_{(n)}$ and $b_{(1)} \le \dots \le b_{(n)}$ satisfy $a_{(r)} \ge b_{(r)}$ for every $r \in [n]$, and consequently $\prod_{i=1}^n a_i \ge \prod_{i=1}^n b_i$.
+\end{lemma}
+
+\begin{proof}
+Fix $r \in [n]$ and set $k := b_{(r)}$. Then at least $n - r + 1$ entries of $(b_i)$ are at least $k$, so by hypothesis at least $n - r + 1$ entries of $(a_i)$ are at least $k$. In the nondecreasing rearrangement $(a_{(j)})$, this forces $a_{(r)} \ge k = b_{(r)}$. Multiplying over $r = 1,\dots,n$ gives $\prod a_i = \prod a_{(r)} \ge \prod b_{(r)} = \prod b_i$.
+\end{proof}
+
+Applying Lemma~\ref{lem:row_factor} to the residue classes $R_r = [1,n]^s_r$ ($r = 0,\dots,s-1$) gives an immediate one-line proof of Theorem~6.4 of~\cite{PSW26} in arbitrary monotonicity:
+
+\begin{corollary}[Pointwise residue-modulus monotonicity]\label{cor:mod_mono}
+For every $A \in \mathcal{A}_n$ and every $s \ge 1$,
+\begin{equation}\label{eq:rhs_factor}
+\prod_{r=0}^{s-1} \per\bigl(A_{[1,n]^s_r,[1,n]^s_r}\bigr) \;=\; \prod_{i=1}^{n} \left(\left\lfloor\frac{d_i - i}{s}\right\rfloor + 1\right).
+\end{equation}
+Consequently, for all integers $1 \le s \le t$, every row-factor satisfies $\lfloor(d_i - i)/s\rfloor + 1 \ge \lfloor(d_i - i)/t\rfloor + 1$, whence $\prod_{r=0}^{s-1} \per(A_{[1,n]^s_r,[1,n]^s_r}) \ge \prod_{r=0}^{t-1} \per(A_{[1,n]^t_r,[1,n]^t_r})$.
+\end{corollary}
+
+\begin{proof}
+For each $i \in [n]$ lying in $R_r = [1,n]^s_r$, the set $\{j \in R_r : i \le j \le d_i\} = \{i + qs : 0 \le q \le \lfloor(d_i-i)/s\rfloor\}$ has cardinality $\lfloor(d_i-i)/s\rfloor + 1$. Taking the product over all $r \in \{0,\dots,s-1\}$ and $i \in R_r$ gives~\eqref{eq:rhs_factor}, from which monotonicity in $s$ is immediate.
+\end{proof}
+
+\section{Universal Multi-Block Permanental Inequality (Proof of Conjecture~10.1)}
+
+\begin{theorem}[Universal multi-block row-factor dominance]\label{thm:multiblock}
+Let $n, s \ge 1$, let $A \in \mathcal{A}_n$ be the antiadjacency matrix of an $n$-element unit interval order, and let $0 = h_0 \le h_1 \le \dots \le h_{s-1} \le h_s = n$ partition $[n]$ into $s$ contiguous blocks $L_q := [h_{q-1}+1, h_q]$ ($q = 1,\dots,s$; with $\per(A_{\emptyset,\emptyset}) := 1$).
+For each $i \in [n]$, let $q(i)$ be the unique index with $i \in L_{q(i)}$, and set
+\[
+u_i := \min(d_i, h_{q(i)}) - i + 1, \qquad v_i := \left\lfloor\frac{d_i - i}{s}\right\rfloor + 1.
+\]
+Then $(u_1,\dots,u_n)$ dominates $(v_1,\dots,v_n)$ in tail counts ($\lvert\{i : u_i \ge k\}\rvert \ge \lvert\{i : v_i \ge k\}\rvert$ for every $k \ge 1$), and consequently
+\begin{equation}\label{eq:multiblock}
+\prod_{q=1}^{s} \per(A_{L_q,L_q}) \;=\; \prod_{i=1}^{n} u_i \;\ge\; \prod_{i=1}^{n} v_i \;=\; \prod_{r=0}^{s-1} \per\bigl(A_{[1,n]^s_r,[1,n]^s_r}\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:row_factor}, for each $i \in L_q$, $\{j \in L_q : i \le j \le d_i\} = [i, \min(d_i, h_q)]$ has cardinality $u_i$, while Corollary~\ref{cor:mod_mono} gives the right-hand side $\prod_{i=1}^n v_i$.
+By Lemma~\ref{lem:tail_prod}, it suffices to prove $\lvert U_k \rvert \ge \lvert T_k \rvert$ for every integer $k \ge 1$, where
+\begin{align*}
+T_k &:= \{i \in [n] : v_i \ge k\} = \{i \in [n] : d_i - i \ge s(k-1)\},\\
+U_k &:= \{i \in [n] : u_i \ge k\} = \{i \in [n] : d_i - i \ge k - 1 \text{ and } h_{q(i)} - i \ge k - 1\}.
+\end{align*}
+If $T_k = \emptyset$, the claim is trivial. Suppose $T_k \ne \emptyset$, let $i^* := \max T_k$, and set $m := (s - 1)(k - 1) \ge 0$.
+Since $i^* \in T_k$ and $d_{i^*} \le n$, we have
+\begin{equation}\label{eq:istar_ub}
+i^* + m + (k - 1) \;=\; i^* + s(k - 1) \;\le\; d_{i^*} \;\le\; n,
+\end{equation}
+so $i^* + m \le n - (k - 1)$. Define
+\[
+W_k := T_k \cup [i^* + 1,\; i^* + m] \;\subseteq\; [1,\; n - (k - 1)].
+\]
+Because $i^* = \max T_k$, the interval $[i^*+1, i^*+m]$ is disjoint from $T_k$, so $\lvert W_k \rvert = \lvert T_k \rvert + m$.
+
+We claim that every $j \in W_k$ satisfies $d_j - j \ge k - 1$.
+Indeed, if $j \in T_k$, then $d_j - j \ge s(k - 1) \ge k - 1$; if $j \in [i^*+1, i^*+m]$, then monotonicity $d_j \ge d_{i^*}$ and~\eqref{eq:istar_ub} yield
+\[
+d_j \;\ge\; d_{i^*} \;\ge\; i^* + m + (k - 1) \;\ge\; j + (k - 1).
+\]
+Consequently, any $j \in W_k \setminus U_k$ must violate $h_{q(j)} - j \ge k - 1$, meaning that $j \in [h_q - k + 2, h_q]$ for $q = q(j)$.
+However, every $j \in W_k$ satisfies $j \le n - (k - 1) = h_s - k + 1$, so $q(j) = s$ is impossible!
+Therefore
+\[
+W_k \setminus U_k \;\subseteq\; \bigcup_{q=1}^{s-1} [h_q - k + 2,\; h_q],
+\]
+a union of $s - 1$ intervals each of cardinality $k - 1$, whence $\lvert W_k \setminus U_k \rvert \le (s - 1)(k - 1) = m$.
+It follows immediately that
+\[
+\lvert U_k \rvert \;\ge\; \lvert W_k \cap U_k \rvert \;=\; \lvert W_k \rvert - \lvert W_k \setminus U_k \rvert \;\ge\; (\lvert T_k \rvert + m) - m \;=\; \lvert T_k \rvert. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Complete proof of Conjecture~10.1 of~\cite{PSW26}]\label{cor:conj10_1}
+Let $A \in \mathcal{A}_n$ be the antiadjacency matrix of an $n$-element unit interval order, and let $I = [1,n]^3_0$, $J = [1,n]^3_1$, $K = [1,n]^3_2$. Then for all $1 \le h_1 < h_2 \le n$,
+\begin{align*}
+\per(A_{[1,h_1],[1,h_1]})\per(A_{[h_1,h_2],[h_1,h_2]})\per(A_{[h_2,n],[h_2,n]})
+&\ge \per(A_{[1,h_1],[1,h_1]})\per(A_{[h_1+1,h_2],[h_1+1,h_2]})\per(A_{[h_2+1,n],[h_2+1,n]})\\
+&\ge \per(A_{I,I})\per(A_{J,J})\per(A_{K,K}).
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+The second inequality is Theorem~\ref{thm:multiblock} for $s = 3$. The first inequality holds because $A$ is nonnegative with $a_{ii} = 1$, so enlarging $[h_1+1,h_2]$ to $[h_1,h_2]$ and $[h_2+1,n]$ to $[h_2,n]$ cannot decrease the permanent (for any $S \subseteq S'$, expanding along the diagonal ones gives $\per(A_{S',S'}) \ge \per(A_{S,S})$).
+\end{proof}
+
+\section{Generalized Singleton-Removal Dominance}
+
+The same maximum-element method yields an arbitrary-$s$ generalization of Theorem~5.2 of~\cite{PSW26} (which treated the case $s = 2$, removing a single element $i \in [n]$).
+
+\begin{theorem}[Generalized singleton-removal dominance]\label{thm:singleton}
+Let $n, s \ge 1$, let $A \in \mathcal{A}_n$, and let $E \subseteq [n]$ be any subset of cardinality $\lvert E \rvert \le s - 1$. Define $S := [n] \setminus E$ and row-factors
+\[
+w_i := \begin{cases} 1, & i \in E,\\ \lvert S \cap [i, d_i] \rvert, & i \in S, \end{cases}
+\qquad
+v_i := \left\lfloor\frac{d_i - i}{s}\right\rfloor + 1.
+\]
+Then $(w_1,\dots,w_n)$ dominates $(v_1,\dots,v_n)$ in tail counts, and consequently
+\begin{equation}\label{eq:singleton_ineq}
+\per(A_{[n]\setminus E,[n]\setminus E})\prod_{e \in E}\per(A_{\{e\},\{e\}})
+\;=\; \per(A_{[n]\setminus E,[n]\setminus E})
+\;\ge\; \prod_{r=0}^{s-1} \per\bigl(A_{[1,n]^s_r,[1,n]^s_r}\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:row_factor} and $a_{ee} = 1$, the left-hand side of~\eqref{eq:singleton_ineq} equals $\prod_{i=1}^n w_i$. Fix $k \ge 1$, and set $T_k := \{i \in [n] : v_i \ge k\}$ and $U_k := \{i \in [n] : w_i \ge k\}$.
+For $k = 1$, $w_i \ge 1$ for all $i \in [n]$, so $\lvert U_1 \rvert = n = \lvert T_1 \rvert$.
+Assume now $k \ge 2$ and $T_k \ne \emptyset$, and set $i^* := \max T_k$.
+
+First, every $i \in T_k \setminus E$ belongs to $U_k \cap [1, i^*]$: since $d_i - i \ge s(k - 1)$ and $\lvert E \cap [i, d_i] \rvert \le \lvert E \rvert \le s - 1$,
+\[
+w_i \;=\; (d_i - i + 1) - \lvert E \cap [i, d_i] \rvert \;\ge\; s(k - 1) + 1 - (s - 1) \;=\; (s - 1)(k - 2) + k \;\ge\; k.
+\]
+Hence $\lvert U_k \cap [1, i^*] \rvert \ge \lvert T_k \setminus E \rvert$.
+
+Second, partition the elements of $E$ at $i^*$ into $e_{\mathrm{out}} := \lvert E \cap [1, i^*] \rvert$ and $e_{\mathrm{in}} := \lvert E \cap (i^*, d_{i^*}] \rvert$, so that $\lvert T_k \cap E \rvert \le e_{\mathrm{out}}$ and $e_{\mathrm{out}} + e_{\mathrm{in}} \le \lvert E \rvert \le s - 1$.
+Consider the set $S_{\mathrm{after}} := S \cap (i^*, d_{i^*}]$, which has cardinality
+\[
+\lvert S_{\mathrm{after}} \rvert \;=\; (d_{i^*} - i^*) - e_{\mathrm{in}} \;\ge\; s(k - 1) - e_{\mathrm{in}}.
+\]
+For every $j \in S_{\mathrm{after}}$ except the largest $k - 1$ elements of $S_{\mathrm{after}}$, monotonicity $d_j \ge d_{i^*}$ implies
+\[
+w_j \;=\; \lvert S \cap [j, d_j] \rvert \;\ge\; \lvert S \cap [j, d_{i^*}] \rvert \;\ge\; k,
+\]
+so $j \in U_k \cap (i^*, n]$. Therefore
+\begin{align*}
+\lvert U_k \cap (i^*, n] \rvert &\ge \lvert S_{\mathrm{after}} \rvert - (k - 1)
+\;\ge\; s(k - 1) - e_{\mathrm{in}} - (k - 1)\\
+&= (s - 1)(k - 1) - e_{\mathrm{in}}
+\;\ge\; (s - 1) - e_{\mathrm{in}}
+\;\ge\; e_{\mathrm{out}}
+\;\ge\; \lvert T_k \cap E \rvert.
+\end{align*}
+Adding the two disjoint regions $[1, i^*]$ and $(i^*, n]$ gives $\lvert U_k \rvert \ge \lvert T_k \setminus E \rvert + \lvert T_k \cap E \rvert = \lvert T_k \rvert$, completing the proof by Lemma~\ref{lem:tail_prod}.
+\end{proof}
+
+\section{Sharp Bruhat-Injection Phase Transition for Problem~10.3 at $n = 8$}
+
+In Sections~7--9 of~\cite{PSW26}, Pan, Skandera, and Wang lift~\eqref{eq:psw_main} from $\mathcal{A}_n$ to all TNN matrices via the following principle~\cite[Theorem~7.1]{PSW26}: if $w \le u$ in strong Bruhat order on $\mathfrak{S}_n$, then $x_w(A) - x_u(A) \ge 0$ for every $n \times n$ TNN matrix $A$, where $x_w(A) := \prod_{i=1}^n a_{i, w(i)}$.
+Consequently, to prove an inequality $\sum_{w \in \mathcal{L}} x_w(A) \ge \sum_{u \in \mathcal{R}} x_u(A)$ for all TNN matrices by pairwise Bruhat comparisons, one seeks an injection $g : \mathcal{R} \hookrightarrow \mathcal{L}$ satisfying $g(u) \le u$ for all $u \in \mathcal{R}$.
+
+For Problem~10.3 at $s = 2$ versus $s = 3$, the permutation sets are $\mathcal{L} = \mathfrak{B}_n^{(2)}$ and $\mathcal{R} = \mathfrak{B}_n^{(3)}$, where $\mathfrak{B}_n^{(s)} := \{w \in \mathfrak{S}_n : w(i) \equiv i \pmod s\ \forall i \in [n]\}$ (using $0$-based indexing $\{0,\dots,n-1\}$ below, which shifts residue classes by $1$ without affecting the subgroups or Bruhat order).
+Recall Ehresmann's tableau criterion: $w \le u$ in strong Bruhat order if and only if for every $i \in \{0,\dots,n-2\}$ and every $j \in \{0,\dots,n-1\}$,
+\begin{equation}\label{eq:ehresmann}
+\lvert\{k \le i : w(k) \ge j\}\rvert \;\le\; \lvert\{k \le i : u(k) \ge j\}\rvert.
+\end{equation}
+
+\begin{lemma}[Prefix fixation in Bruhat order]\label{lem:prefix_fix}
+Suppose $m \le n$, $w, u \in \mathfrak{S}_n$, $w \le u$, and $u(k) = k$ for all $k \ge m$. Then $w(k) = k$ for all $k \ge m$.
+\end{lemma}
+
+\begin{proof}
+For every $r \in \{m, m+1, \dots, n-1\}$, the prefix $\{u(0),\dots,u(r-1)\} = \{0,\dots,r-1\}$ contains zero elements $\ge r$. By~\eqref{eq:ehresmann} with $i = r-1$ and $j = r$, $\{w(0),\dots,w(r-1)\}$ also contains zero elements $\ge r$, so $w(\{0,\dots,r-1\}) = \{0,\dots,r-1\}$. Taking successive set differences yields $w(r) = r$ for all $r \ge m$.
+\end{proof}
+
+\begin{theorem}[Sharp Bruhat-injection threshold at $n = 8$]\label{thm:bruhat}
+A Bruhat-decreasing injection $g : \mathfrak{B}_n^{(3)} \hookrightarrow \mathfrak{B}_n^{(2)}$ exists if and only if $n \le 7$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every $n \le 7$, such an injection exists; consequently, every $n \times n$ totally nonnegative matrix $A$ of order $n \le 7$ satisfies
+\[
+\per(A_{[1,n]^2_0,[1,n]^2_0})\per(A_{[1,n]^2_1,[1,n]^2_1}) \;\ge\;
+\per(A_{[1,n]^3_0,[1,n]^3_0})\per(A_{[1,n]^3_1,[1,n]^3_1})\per(A_{[1,n]^3_2,[1,n]^3_2}).
+\]
+\item For every $n \ge 8$, no Bruhat-decreasing injection $\mathfrak{B}_n^{(3)} \hookrightarrow \mathfrak{B}_n^{(2)}$ exists.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Table~\ref{tab:inj7} exhibits an explicit injection $g_7 : \mathfrak{B}_7^{(3)} \hookrightarrow \mathfrak{B}_7^{(2)}$ covering all $3! \cdot 2! \cdot 2! = 24$ elements of $\mathfrak{B}_7^{(3)}$ with $g_7(u) \le u$ in Bruhat order and $24$ distinct images in $\mathfrak{B}_7^{(2)}$.
+For any $n < 7$, embedding $\mathfrak{B}_n^{(3)} \hookrightarrow \mathfrak{B}_7^{(3)}$ by fixing $\{n,\dots,6\}$ and applying Lemma~\ref{lem:prefix_fix} guarantees that $g_7(u)$ also fixes $\{n,\dots,6\}$, so $g_7$ restricts to a Bruhat-decreasing injection $\mathfrak{B}_n^{(3)} \hookrightarrow \mathfrak{B}_n^{(2)}$.
+The TNN permanental inequality then follows verbatim from~\cite[Theorem~7.1]{PSW26}.
+
+(b) Let $S_8 \subset \mathfrak{B}_8^{(3)} = \mathfrak{S}_{\{0,3,6\}} \times \mathfrak{S}_{\{1,4,7\}} \times \mathfrak{S}_{\{2,5\}}$ be the $16$-element subset consisting of all products of commuting adjacent mod-$3$ transpositions chosen from $\{\mathrm{id},(0\,3),(3\,6)\} \times \{\mathrm{id},(1\,4),(4\,7)\} \times \{\mathrm{id},(2\,5)\}$ \emph{excluding} the two elements containing both $(0\,3)$ and $(4\,7)$, namely $(0\,3)(4\,7)$ and $(0\,3)(2\,5)(4\,7)$.
+Explicitly, $S_8$ is the $16$-element set listed in Table~\ref{tab:hall8}.
+Direct verification against all $4! \cdot 4! = 576$ permutations in $\mathfrak{B}_8^{(2)}$ shows that the Bruhat lower shadow
+\[
+N(S_8) := \{w \in \mathfrak{B}_8^{(2)} : \exists\, u \in S_8 \text{ with } w \le u\}
+\]
+consists of the exact $15$ permutations listed in Table~\ref{tab:hall8}.
+By Hall's marriage theorem, $\lvert N(S_8) \rvert = 15 < 16 = \lvert S_8 \rvert$ forbids any Bruhat-decreasing injection $\mathfrak{B}_8^{(3)} \hookrightarrow \mathfrak{B}_8^{(2)}$.
+For any $n > 8$, embed $S_8$ into $\mathfrak{B}_n^{(3)}$ by fixing $\{8,\dots,n-1\}$; by Lemma~\ref{lem:prefix_fix}, every $w \in \mathfrak{B}_n^{(2)}$ with $w \le u$ for some embedded $u \in S_8$ must also fix $\{8,\dots,n-1\}$, so its lower shadow in $\mathfrak{B}_n^{(2)}$ still has cardinality $15 < 16$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit Bruhat-decreasing injection $g_7 : \mathfrak{B}_7^{(3)} \hookrightarrow \mathfrak{B}_7^{(2)}$ (0-indexed one-line notation), proving Theorem~\ref{thm:bruhat}(a) for all $n \le 7$.}
+\label{tab:inj7}
+\small
+\begin{tabular}{@{}cc@{\qquad}cc@{}}
+\toprule
+$u \in \mathfrak{B}_7^{(3)}$ & $g_7(u) \in \mathfrak{B}_7^{(2)}$ & $u \in \mathfrak{B}_7^{(3)}$ & $g_7(u) \in \mathfrak{B}_7^{(2)}$ \\
+\midrule
+0123456 & 0123456 & 3126450 & 2103654 \\
+0153426 & 0143256 & 3156420 & 0325416 \\
+0423156 & 0321456 & 3426150 & 0345216 \\
+0453126 & 0145236 & 3456120 & 0325614 \\
+0126453 & 0125436 & 6120453 & 0521436 \\
+0156423 & 0125634 & 6150423 & 0541236 \\
+0426153 & 0321654 & 6420153 & 0361254 \\
+0456123 & 0123654 & 6450123 & 0163254 \\
+3120456 & 2103456 & 6123450 & 0143652 \\
+3150426 & 0341256 & 6153420 & 0521634 \\
+3420156 & 2301456 & 6423150 & 0523416 \\
+3450126 & 2105436 & 6453120 & 0523614 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The $16$-element Hall obstruction $S_8 \subset \mathfrak{B}_8^{(3)}$ and its entire $15$-element Bruhat lower shadow $N(S_8) \subset \mathfrak{B}_8^{(2)}$ (0-indexed one-line notation), proving Theorem~\ref{thm:bruhat}(b) for all $n \ge 8$.}
+\label{tab:hall8}
+\small
+\begin{tabular}{@{}cc@{\qquad}cc@{}}
+\toprule
+\multicolumn{2}{c}{$S_8 \subset \mathfrak{B}_8^{(3)}$ (16 elements)} & \multicolumn{2}{c}{$N(S_8) \subset \mathfrak{B}_8^{(2)}$ (15 elements)} \\
+\midrule
+01234567 & 04231567 & 01234567 & 01432567 \\
+01237564 & 04261537 & 01234765 & 01432765 \\
+01264537 & 04531267 & 01236547 & 01452367 \\
+01267534 & 04561237 & 01236745 & 03214567 \\
+01534267 & 31204567 & 01254367 & 03216547 \\
+01537264 & 31504267 & 01256347 & 03412567 \\
+01564237 & 34201567 & 21034567 & 21054367 \\
+01567234 & 34501267 & 23014567 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+Extensive exact-integer tests on $10{,}000$ totally nonnegative matrices of order $8$ generated by products of elementary bidiagonal Jacobi matrices produced no counterexample to~\eqref{eq:psw_mod} at $s = 2$.
+Theorem~\ref{thm:bruhat}(b) therefore reveals a genuine structural phenomenon: if the modulo-$2$ versus modulo-$3$ inequality holds for all $8 \times 8$ TNN matrices, it cannot be proved by matching individual monomials $x_w - x_u$ ($w \le u$); higher-order TNN polynomial identities (such as Temperley--Lieb or Kazhdan--Lusztig immanant decompositions~\cite{RS06}) would be required.
+\end{remark}
+
+\section*{Formal Verification}
+
+The universal counting-dominance arguments in Theorems~\ref{thm:multiblock} and~\ref{thm:singleton}, the tail-count-to-product reduction in Lemma~\ref{lem:tail_prod}, Corollary~\ref{cor:mod_mono}, and the finite Bruhat certificates in Theorem~\ref{thm:bruhat} have been formalized and checked in Lean~4 (\texttt{RowFactorDominance.lean} and \texttt{SharpnessChecks.lean}), alongside an independent Python verification script (\texttt{verify\_permanents.py}).
+
+\begin{thebibliography}{9}
+
+\bibitem{Lie66}
+E.~H.~Lieb,
+\emph{Proofs of some conjectures on permanents},
+J.\ Math.\ Mech.\ \textbf{16} (1966), 127--134.
+
+\bibitem{Mar63}
+M.~Marcus,
+\emph{The permanent analogue of the Hadamard determinant theorem},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{69} (1963), 494--496.
+
+\bibitem{PSW26}
+S.~Pan, M.~Skandera, and J.~Wang,
+\emph{From unit interval orders to totally nonnegative matrices: permanental inequalities and Bruhat-increasing bijections},
+\texttt{arXiv:2610.04809v2} (October 2026).
+
+\bibitem{RS06}
+B.~Rhoades and M.~Skandera,
+\emph{Temperley--Lieb immanants},
+Ann.\ Comb.\ \textbf{9} (2005), 451--494.
+
+\bibitem{Ska21}
+M.~Skandera and D.~Soskin,
+\emph{Barrett--Johnson inequalities for totally nonnegative matrices},
+Linear Multilinear Algebra \textbf{70} (2022), 6977--7009.
+
+\bibitem{Ste91}
+J.~R.~Stembridge,
+\emph{Immanants of totally positive matrices are nonnegative},
+Bull.\ London Math.\ Soc.\ \textbf{23} (1991), 422--428.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+{
+  "title": "Multi-Block Permanental Inequalities for Unit Interval Orders via Row-Factor Dominance and a Sharp Bruhat Obstruction at Order Eight",
+  "description": "Proves Conjecture 10.1 of Pan, Skandera, and Wang (arXiv:2610.04809) in full arbitrary-s generality via a direct row-factor dominance method on antiadjacency matrices of unit interval orders, extends their singleton-removal theorem to arbitrary moduli, and establishes a sharp Bruhat-injection phase transition at n = 8 for Problem 10.3. Includes Lean 4 formalizations and independent Python verification.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Gowda, Nathan Orlando",
+      "affiliation": "Universitas Padjadjaran",
+      "orcid": "0009-0008-6953-8905"
+    }
+  ],
+  "keywords": [
+    "permanents",
+    "unit interval orders",
+    "totally nonnegative matrices",
+    "Bruhat order",
+    "algebraic combinatorics",
+    "Lean 4"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
